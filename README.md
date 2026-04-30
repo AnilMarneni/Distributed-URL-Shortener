@@ -23,37 +23,20 @@ Built using **Spring Boot, PostgreSQL, Redis, and Docker**, this project demonst
 
 ![Architecture](assets/Architecture.png)
 
-### Flow Overview
-
-```
-Client → Controller → Service → Cache (Redis)
-                              → DB (PostgreSQL)
-```
-
-* Cache-first lookup for fast redirects
-* DB fallback on cache miss
-* Stateless API for scalability
-
 ---
 
 ## 🎨 UI Preview
 
-> 📌 Add your UI screenshots inside the `assets/` folder
-
 ### 🏠 Homepage
-
 ![Homepage](assets/Home.png)
 
 ### 🔗 To Generate
-
 ![Generating](assets/Generating.png)
 
 ### 📊 Result
-
 ![Result](assets/Result.png)
 
 ### 📊 Error
-
 ![Error](assets/Error.png)
 
 ---
