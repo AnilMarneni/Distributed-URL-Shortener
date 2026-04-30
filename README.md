@@ -19,7 +19,7 @@ A production-style distributed URL shortening service designed to handle high th
 
 ## 🏗️ System Architecture
 
-![Architecture Diagram](./docs/architecture.png)
+![Architecture Diagram](./assets/architecture.png)
 
 ### Components:
 
