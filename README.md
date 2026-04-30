@@ -1,64 +1,230 @@
-# 🚀 Distributed URL Shortener (MAANG Edition)
+# 🔗 Distributed URL Shortener
 
-Shortenly is a production-grade, high-performance URL shortening service designed for massive scale and sub-10ms redirection latency.
+A high-performance, scalable backend system that converts long URLs into short links and redirects users with minimal latency.
 
-## 🏗️ Architecture
-- **Distributed ID Generation**: Uses a **Snowflake** algorithm to generate globally unique, sortable IDs without database contention.
-- **Cache-First Strategy**: Redis sits in front of PostgreSQL to handle high-read traffic (redirects).
-- **Asynchronous Processing**: Analytics and cleanup tasks are offloaded to background workers to maintain a snappy user experience.
-- **Rate Limiting**: IP-based rate limiting via Redis to prevent DDoS and abuse.
+Built using **Spring Boot, PostgreSQL, Redis, and Docker**, this project demonstrates real-world backend architecture including caching, clean layering, and async processing.
 
-## 🛠️ Tech Stack
-- **Language**: Java 25
-- **Framework**: Spring Boot 4.0.6
-- **Database**: PostgreSQL 15
-- **Cache**: Redis 7
-- **Infrastructure**: Docker & Docker Compose
-- **Build Tool**: Maven
+---
 
-## 📂 Project Structure
-```text
+## 🚀 Features
+
+* 🔗 URL shortening (Base62 encoding)
+* ⚡ Fast redirection (cache-first strategy)
+* 🧠 Redis caching for low latency
+* 🗄️ PostgreSQL for persistent storage
+* 🧱 Clean layered architecture
+* 🧪 REST APIs with DTO separation
+* 🐳 Dockerized infrastructure
+* 📊 (Planned) Analytics tracking
+
+---
+
+## 🏗️ System Architecture
+
+> 📌 Add your architecture diagram inside the `assets/` folder and reference it below
+
+![System Architecture](assets/Architecture.png)
+
+### Flow Overview
+
+```
+Client → Controller → Service → Cache (Redis)
+                              → DB (PostgreSQL)
+```
+
+* Cache-first lookup for fast redirects
+* DB fallback on cache miss
+* Stateless API for scalability
+
+---
+
+## 🎨 UI Preview
+
+> 📌 Add your UI screenshots inside the `assets/` folder
+
+### 🏠 Homepage
+
+![Homepage](assets/Home.png)
+
+### 🔗 To Generate
+
+![Generating](assets/Generating.png)
+
+### 📊 Result
+
+![Result](assets/Result.png)
+
+### 📊 Error
+
+![Error](assets/Error.png)
+
+---
+
+## 🧱 Project Structure
+
+```
 src/main/java/com/example/urlshortener/
-├── api/             # REST Controllers
-├── cache/           # Redis Abstractions
-├── config/          # Bean Configurations
-├── dto/             # Data Transfer Objects
-├── exception/       # Global Error Handling
-├── model/           # JPA Entities
-├── repository/      # Spring Data JPA Repositories
-├── service/         # Business Logic
-├── util/            # SnowFlake & Base62 Utils
-└── worker/          # Async Analytics & Cleanup
+
+├── api/          # Controllers (REST endpoints)
+├── service/      # Business logic
+├── repository/   # Database access
+├── cache/        # Redis integration
+├── model/        # Entity classes
+├── dto/          # Request/response objects
+├── config/       # Configuration classes
+├── util/         # Helper utilities (Base62, ID generation)
+├── middleware/   # Filters (rate limiting, logging)
+├── worker/       # Async jobs (analytics, cleanup)
+├── exception/    # Global error handling
+└── constants/    # App-wide constants
 ```
 
-## 🚀 Setup & Execution
+---
 
-### 1. Prerequisites
-- Docker & Docker Compose
-- JDK 25
+## ⚙️ Tech Stack
 
-### 2. Launch Infrastructure
+| Layer      | Technology            |
+| ---------- | --------------------- |
+| Backend    | Spring Boot (Java 21) |
+| Database   | PostgreSQL            |
+| Cache      | Redis                 |
+| Build Tool | Maven                 |
+| Container  | Docker                |
+
+---
+
+## 🐳 Docker Setup
+
+### Start services
+
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 
-### 3. Build & Run
+### Stop services
+
 ```bash
-./mvnw clean spring-boot:run
+docker compose down
 ```
+
+---
+
+## 🔧 Configuration
+
+Update in:
+
+```
+src/main/resources/application.properties
+```
+
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/url_shortener
+spring.datasource.username=postgres
+spring.datasource.password=password
+
+spring.jpa.hibernate.ddl-auto=update
+
+spring.redis.host=localhost
+spring.redis.port=6379
+```
+
+---
+
+## ▶️ Running the Application
+
+```bash
+mvn spring-boot:run
+```
+
+Server starts at:
+
+```
+http://localhost:8080
+```
+
+---
 
 ## 📡 API Endpoints
 
-### Shorten URL
-- **Endpoint**: `POST /api/shorten`
-- **Body**: `{ "url": "https://your-long-url.com" }`
-- **Response**: `{ "shortCode": "abc", "shortUrl": "http://localhost:8080/abc" }`
+### 🔗 Create Short URL
 
-### Redirect
-- **Endpoint**: `GET /{shortCode}`
-- **Behavior**: Returns a `302 Found` with the `Location` header set to the original URL.
+**POST** `/api/shorten`
 
-## 🔐 Scalability & Production Readiness
-- **Stateless Design**: The application can be scaled horizontally by adding more instances behind a load balancer.
-- **Database Indexing**: The `short_code` column is indexed for $O(log N)$ lookups in case of cache misses.
-- **Observability**: Structured logging and async analytics provide deep insights into link performance.
+#### Request
+
+```json
+{
+  "url": "https://google.com"
+}
+```
+
+#### Response
+
+```json
+{
+  "shortCode": "b",
+  "shortUrl": "http://localhost:8080/b"
+}
+```
+
+---
+
+### 🔁 Redirect (Next Step / Optional)
+
+**GET** `/{shortCode}`
+
+* Redirects to original URL
+* Uses Redis for fast lookup
+
+---
+
+## 🧠 Key Design Decisions
+
+* **Cache-first strategy** → Reduces DB load and latency
+* **Base62 encoding** → Compact and URL-friendly short codes
+* **Layered architecture** → Maintainable and scalable
+* **Dockerized setup** → Easy local and production deployment
+
+---
+
+## ⚠️ Edge Cases Handled
+
+* Invalid URLs
+* Duplicate entries (optional improvement)
+* Cache miss fallback
+* Expired links (future enhancement)
+
+---
+
+## 🔮 Future Improvements
+
+* 📊 Analytics dashboard (click tracking)
+* ⏳ Expiry-based links
+* 🚦 Rate limiting (Redis-based)
+* 🌍 CDN integration
+* 🔐 Authentication & user accounts
+* 📦 Distributed ID generation (Snowflake)
+
+---
+
+## 🧪 Testing
+
+Run tests using:
+
+```bash
+mvn test
+```
+
+---
+
+## 👨‍💻 Author
+
+**Anil Marneni**
+
+---
+
+## ⭐ Final Note
+
+This project is designed to demonstrate **real-world backend engineering concepts**, including scalability, caching strategies, and clean architecture.
+
+If you found this useful, consider giving it a ⭐
