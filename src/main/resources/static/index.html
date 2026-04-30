@@ -3,385 +3,623 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shortenly | Distributed URL Shortener</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <title>Distributed URL Shortener | The Beast</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #6366f1;
-            --primary-hover: #4f46e5;
-            --bg: #020617;
-            --card-bg: #0f172a;
-            --text: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #22d3ee;
-            --error: #ef4444;
+            --bg: #0a0a0c;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --neon-green: #00ff88;
+            --neon-purple: #a020f0;
+            --neon-pink: #ff0077;
+            --text-main: #e0e0e0;
+            --text-muted: #888888;
+            --glow-green: 0 0 15px rgba(0, 255, 136, 0.4);
+            --glow-purple: 0 0 15px rgba(160, 32, 240, 0.4);
+            --glow-pink: 0 0 15px rgba(255, 0, 119, 0.4);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Space Grotesk', sans-serif;
         }
 
         body {
             background-color: var(--bg);
-            color: var(--text);
+            color: var(--text-main);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
             overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(160, 32, 240, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 255, 136, 0.03) 0%, transparent 40%);
+        }
+
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            opacity: 0.03;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            line-height: 10px;
+            overflow: hidden;
+            pointer-events: none;
+            user-select: none;
+            color: var(--text-main);
+            word-break: break-all;
         }
 
         .container {
             width: 100%;
-            max-width: 800px;
-            padding: 2rem;
-            z-index: 10;
+            max-width: 1000px;
+            padding: 4rem 2rem;
+            z-index: 1;
         }
 
-        header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
+        /* --- TYPOGRAPHY --- */
         h1 {
-            font-size: 5rem;
-            font-weight: 800;
-            background: linear-gradient(to right, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-fill-color: transparent;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #fff, #888);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 1rem;
-            letter-spacing: -0.05em;
         }
 
-        p.subtitle {
+        h2 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
             color: var(--text-muted);
-            font-size: 1.25rem;
-            max-width: 600px;
-            margin: 0 auto;
-            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        /* --- DASHBOARD --- */
+        .input-section {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+            align-items: center;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            position: relative;
+            background: rgba(0, 255, 136, 0.05);
+            border: 2px solid var(--neon-green);
+            border-radius: 12px;
+            box-shadow: var(--glow-green);
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-wrapper:focus-within {
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.6);
+        }
+
+        input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--neon-green);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+            padding: 1rem;
+        }
+
+        input::placeholder {
+            color: rgba(0, 255, 136, 0.3);
+        }
+
+        .btn {
+            font-family: 'JetBrains Mono', monospace;
+            padding: 1.2rem 2.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid transparent;
+        }
+
+        .btn-purple {
+            background: rgba(160, 32, 240, 0.1);
+            border-color: var(--neon-purple);
+            color: var(--neon-purple);
+            box-shadow: var(--glow-purple);
+        }
+
+        .btn-purple:hover {
+            background: var(--neon-purple);
+            color: white;
+            box-shadow: 0 0 30px rgba(160, 32, 240, 0.8);
+        }
+
+        .btn-green {
+            background: rgba(0, 255, 136, 0.1);
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+            box-shadow: var(--glow-green);
+        }
+
+        .btn-green:hover {
+            background: var(--neon-green);
+            color: black;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.8);
+        }
+
+        .btn-pink {
+            background: rgba(255, 0, 119, 0.1);
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+            box-shadow: var(--glow-pink);
+        }
+
+        .btn-pink:hover {
+            background: var(--neon-pink);
+            color: white;
+            box-shadow: 0 0 30px rgba(255, 0, 119, 0.8);
+        }
+
+        /* --- RECENT ACCIDENTS --- */
+        .recent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
         }
 
         .card {
             background: var(--card-bg);
-            padding: 3rem;
-            border-radius: 1.5rem;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 1.5rem;
             backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .card .url-long {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card .url-short {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .card .meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: auto;
+        }
+
+        .card .meta .emoji { font-size: 1.2rem; }
+
+        /* --- SCREEN STATES --- */
+        .screen {
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESULT SCREEN --- */
+        .result-container {
+            background: var(--card-bg);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
             position: relative;
             overflow: hidden;
         }
 
-        .card::before {
+        .result-container::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 24px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--neon-green), var(--neon-purple));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.3;
         }
 
-        .input-group {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1rem;
+        .ascii-art {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            line-height: 1.2;
+            color: #fff;
+            margin: 2rem 0;
+            white-space: pre;
+            display: inline-block;
+            text-align: left;
         }
 
-        input {
-            flex: 1;
-            background: rgba(2, 6, 23, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 1.25rem 1.5rem;
-            border-radius: 1rem;
-            color: white;
-            font-size: 1.1rem;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        input:focus {
-            outline: none;
-            border-color: var(--primary);
-            background: rgba(2, 6, 23, 0.8);
-            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
-        }
-
-        button {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 1rem 2.5rem;
-            border-radius: 1rem;
-            font-weight: 600;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            white-space: nowrap;
+        .result-url-box {
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid var(--neon-green);
+            border-radius: 12px;
+            padding: 1rem;
+            color: var(--neon-green);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.8rem;
+            margin: 2rem 0;
             display: flex;
             align-items: center;
             justify-content: center;
+            box-shadow: var(--glow-green);
         }
 
-        button:hover {
-            background: var(--primary-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
-        }
-
-        button:active {
-            transform: translateY(0);
-        }
-
-        button:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .result {
-            margin-top: 2rem;
-            padding: 2rem;
-            background: rgba(99, 102, 241, 0.05);
-            border-radius: 1rem;
-            border: 1px dashed rgba(99, 102, 241, 0.3);
-            display: none;
-            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .result-title {
-            color: var(--text-muted);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            margin-bottom: 0.75rem;
-            font-weight: 600;
-        }
-
-        .short-url-container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 1rem;
         }
 
-        .short-url {
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--accent);
-            text-decoration: none;
-            word-break: break-all;
-            transition: color 0.3s ease;
+        .progress-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            margin-top: 2rem;
+            overflow: hidden;
         }
 
-        .short-url:hover {
-            color: white;
+        .progress-fill {
+            height: 100%;
+            background: var(--neon-green);
+            width: 0%;
+            transition: width 2s linear;
         }
 
-        .copy-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: white;
-            padding: 0.75rem 1.25rem;
+        .ai-status {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* --- ANALYTICS SCREEN --- */
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .clicks-counter {
+            text-align: center;
+        }
+
+        .clicks-label {
+            font-family: 'JetBrains Mono', monospace;
             font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
         }
 
-        .copy-btn:hover {
-            background: white;
-            color: black;
+        .clicks-number {
+            font-size: 5rem;
+            font-weight: bold;
+            color: var(--neon-green);
+            text-shadow: var(--glow-green);
+            margin: 1rem 0;
         }
 
-        .background-blobs {
-            position: fixed;
-            top: 0;
-            left: 0;
+        .chart-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 2rem;
+            height: 300px;
+            position: relative;
+        }
+
+        .chart-svg {
             width: 100%;
             height: 100%;
-            overflow: hidden;
-            z-index: 0;
+        }
+
+        .tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
             pointer-events: none;
         }
 
-        .blob {
-            position: absolute;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, rgba(99, 102, 241, 0) 70%);
-            border-radius: 50%;
-            filter: blur(80px);
+        .stat-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.7rem 1.2rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 1rem;
         }
 
-        .blob-1 { top: -10%; right: -5%; animation: float 20s infinite alternate; }
-        .blob-2 { bottom: -10%; left: -5%; animation: float 25s infinite alternate-reverse; }
-
-        @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(100px, 100px) scale(1.1); }
+        /* --- ERROR SCREEN --- */
+        .error-container {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 40px rgba(255, 0, 119, 0.2);
         }
 
-        .stats {
-            display: flex;
-            justify-content: center;
-            gap: 4rem;
-            margin-top: 5rem;
+        .error-title {
+            color: var(--neon-pink) !important;
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
         }
 
-        .stat-item { text-align: center; }
-        .stat-item h3 { font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: 0.25rem; }
-        .stat-item p { color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; }
+        .doge-meme {
+            width: 120px;
+            margin: 2rem 0;
+        }
 
-        .loader {
-            display: none;
+        .error-msg {
+            color: var(--text-main);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        /* --- LOADER --- */
+        .spinner {
             width: 20px;
             height: 20px;
-            border: 2px solid rgba(255,255,255,0.3);
-            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
             border-top-color: white;
+            border-radius: 50%;
             animation: spin 0.8s linear infinite;
-            margin-left: 0.75rem;
+            display: none;
+            margin-left: 10px;
         }
 
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* Toast Notifications */
+        /* --- TOAST --- */
         #toast-container {
             position: fixed;
             bottom: 2rem;
             right: 2rem;
-            z-index: 100;
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
+            z-index: 1000;
         }
 
         .toast {
-            background: #1e293b;
-            color: white;
-            padding: 1rem 1.5rem;
-            border-radius: 0.75rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-            border-left: 4px solid var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            animation: toastIn 0.3s ease-out;
-            min-width: 300px;
+            background: #1a1a1c;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+            animation: slideIn 0.3s ease forwards;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
 
-        .toast.error { border-left-color: var(--error); }
-
-        @keyframes toastIn {
+        @keyframes slideIn {
             from { transform: translateX(100%); opacity: 0; }
             to { transform: translateX(0); opacity: 1; }
         }
 
-        .toast.fade-out {
-            animation: toastOut 0.3s ease-in forwards;
-        }
-
-        @keyframes toastOut {
-            to { transform: translateX(100%); opacity: 0; }
-        }
     </style>
 </head>
 <body>
-    <div class="background-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-    </div>
-
-    <div id="toast-container"></div>
+    <div class="matrix-bg" id="matrix"></div>
 
     <div class="container">
-        <header>
-            <h1>Shortenly</h1>
-            <p class="subtitle">Experience the next generation of link management. Distributed, secure, and blazingly fast redirections for the modern web.</p>
-        </header>
+        <h1>Distributed URL Shortener</h1>
 
-        <main class="card">
-            <div class="input-group">
-                <input type="url" id="urlInput" placeholder="Enter your long URL (e.g. https://example.com)" required>
-                <button id="shortenBtn">
-                    Shorten
-                    <div class="loader" id="loader"></div>
+        <!-- DASHBOARD SCREEN -->
+        <div id="screen-dashboard" class="screen active">
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <input type="text" id="url-input" placeholder="Paste your absurdly long URL here...">
+                </div>
+                <button class="btn btn-purple" id="shorten-btn">
+                    <span>Shorten this monster</span>
+                    <div class="spinner" id="btn-loader"></div>
                 </button>
             </div>
 
-            <div class="result" id="resultCard">
-                <div class="result-title">Success! Your link is ready</div>
-                <div class="short-url-container">
-                    <a href="#" class="short-url" id="shortUrl" target="_blank"></a>
-                    <button class="copy-btn" id="copyBtn">Copy Link</button>
+            <h2>Recent Internet Accidents</h2>
+            <div class="recent-grid" id="recent-list">
+                <!-- Items will be injected here -->
+                <div class="card" onclick="showAnalytics('shortenNORLk')">
+                    <div class="url-long">https://www.absurdlypoist.com/0w007E-unh7da0=%12MaGmad-..absoioM5x1J303d6585JM1ThMAHO_poanta7%21b5a2doaangitops...</div>
+                    <div class="url-short">shortenNORLk</div>
+                    <div class="meta">
+                        <span class="emoji">💥</span>
+                        <span>This URL was longer than your semester syllabus.</span>
+                    </div>
+                </div>
+                <div class="card" onclick="showAnalytics('shortenNOAD_m2')">
+                    <div class="url-long">https://www.absurdlypoist.com/0w007E-unh7da0=%12MaGmad-..absoioM5x1J308d6583JM1ThMAHO_poanta7%21b8a2doaangitops...</div>
+                    <div class="url-short">shortenNOAD_m2</div>
+                    <div class="meta">
+                        <span class="emoji">⌨️</span>
+                        <span>Saved 4,500 bytes. Stonks.</span>
+                    </div>
                 </div>
             </div>
-        </main>
+        </div>
 
-        <div class="stats">
-            <div class="stat-item">
-                <h3>&lt;10ms</h3>
-                <p>Global Latency</p>
+        <!-- RESULT SCREEN -->
+        <div id="screen-result" class="screen">
+            <div class="result-container">
+                <h1 style="font-size: 2rem; margin-bottom: 1rem;">BOOM. TINY LINK ACQUIRED.</h1>
+                <div class="ascii-art" id="ascii-art">
+     |\__/,|   (`\            __
+   _.|o o  |_   ) )      _   /  |
+ -(((---(((--------     | \_/   |
+                        |   _   |
+         [HIGH FIVE!]   |  / \  |
+                        |_/   \_|
+                </div>
+                <div class="result-url-box" id="result-url">tiny.acc/xyz123</div>
+                
+                <div class="actions">
+                    <button class="btn btn-green" id="copy-btn">Copy (or whatever)</button>
+                    <button class="btn btn-purple" id="open-btn">Open and Praise it</button>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="ai-status">AI thinking hard 🤨... (just kidding, it was instant)</div>
             </div>
-            <div class="stat-item">
-                <h3>99.99%</h3>
-                <p>Uptime SLA</p>
+        </div>
+
+        <!-- ANALYTICS SCREEN -->
+        <div id="screen-analytics" class="screen">
+            <div class="result-container" style="max-width: 900px;">
+                <h1 style="font-size: 2rem; margin-bottom: 2rem;">YOUR LINK IS FAMOUS NOW 😎</h1>
+                
+                <div class="analytics-grid">
+                    <div class="clicks-counter">
+                        <div class="clicks-label">CLICKS (or accidental taps)</div>
+                        <div class="clicks-number" id="click-count">12,345</div>
+                        <div class="stat-badge">Total time saved: 14 minutes.</div>
+                    </div>
+                    <div class="chart-box">
+                        <div class="tooltip" style="top: 20%; left: 40%;">This link is going viral in the breakroom!</div>
+                        <svg class="chart-svg" viewBox="0 0 400 200">
+                            <path d="M0,150 Q50,120 100,140 T200,100 T300,130 T400,80" fill="none" stroke="var(--neon-green)" stroke-width="3" />
+                            <path d="M0,170 Q50,150 100,160 T200,130 T300,150 T400,110" fill="none" stroke="var(--neon-purple)" stroke-width="3" opacity="0.5" />
+                        </svg>
+                    </div>
+                </div>
+                
+                <button class="btn btn-purple" style="margin-top: 2rem;" onclick="showDashboard()">Back to chaos</button>
             </div>
-            <div class="stat-item">
-                <h3>Scalable</h3>
-                <p>Architecture</p>
+        </div>
+
+        <!-- ERROR SCREEN -->
+        <div id="screen-error" class="screen">
+            <div class="result-container error-container">
+                <h1 class="error-title">OOPS, THE INTERNET BROKE AGAIN</h1>
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJndzB4M3R3eXN5eXN5eXN5eXN5eXN5eXN5eXN5eXN5eXN5ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/vX4vS8e4H6lB0f0Y8W/giphy.gif" class="doge-meme" alt="doge">
+                <div style="font-size: 3rem; font-weight: bold; margin-bottom: 1rem;">404</div>
+                <div class="error-msg">
+                    Error 404: The URL you pasted is either invalid, haunted, or just plain offensive to our servers. Try again, human.
+                </div>
+                <button class="btn btn-pink" onclick="showDashboard()">Retry the chaos</button>
             </div>
         </div>
     </div>
 
+    <div id="toast-container"></div>
+
     <script>
-        const shortenBtn = document.getElementById('shortenBtn');
-        const urlInput = document.getElementById('urlInput');
-        const resultCard = document.getElementById('resultCard');
-        const shortUrlElem = document.getElementById('shortUrl');
-        const copyBtn = document.getElementById('copyBtn');
-        const loader = document.getElementById('loader');
+        const screens = {
+            dashboard: document.getElementById('screen-dashboard'),
+            result: document.getElementById('screen-result'),
+            analytics: document.getElementById('screen-analytics'),
+            error: document.getElementById('screen-error')
+        };
+
+        const urlInput = document.getElementById('url-input');
+        const shortenBtn = document.getElementById('shorten-btn');
+        const btnLoader = document.getElementById('btn-loader');
+        const recentList = document.getElementById('recent-list');
+        const resultUrlBox = document.getElementById('result-url');
         const toastContainer = document.getElementById('toast-container');
 
-        function showToast(message, type = 'info') {
-            const toast = document.createElement('div');
-            toast.className = `toast ${type}`;
-            toast.innerHTML = `<span>${message}</span>`;
-            toastContainer.appendChild(toast);
+        // State
+        let recentAccidents = JSON.parse(localStorage.getItem('recent_accidents') || '[]');
 
-            setTimeout(() => {
-                toast.classList.add('fade-out');
-                setTimeout(() => toast.remove(), 300);
-            }, 4000);
+        function showScreen(name) {
+            Object.values(screens).forEach(s => s.classList.remove('active'));
+            screens[name].classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function showDashboard() { showScreen('dashboard'); }
+        function showAnalytics(code) { 
+            // In a real app, fetch data. Here we mock.
+            document.getElementById('click-count').innerText = Math.floor(Math.random() * 20000).toLocaleString();
+            showScreen('analytics'); 
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerText = msg;
+            toastContainer.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function renderRecent() {
+            if (recentAccidents.length === 0) {
+                // Show some placeholders if empty to match image look
+                return;
+            }
+            recentList.innerHTML = recentAccidents.map(acc => `
+                <div class="card" onclick="showAnalytics('${acc.code}')">
+                    <div class="url-long">${acc.long}</div>
+                    <div class="url-short">${acc.code}</div>
+                    <div class="meta">
+                        <span class="emoji">💥</span>
+                        <span>Saved ${Math.floor(Math.random() * 5000)} bytes. Stonks.</span>
+                    </div>
+                </div>
+            `).join('');
         }
 
         shortenBtn.addEventListener('click', async () => {
             const url = urlInput.value.trim();
-            
             if (!url) {
-                showToast('Please enter a URL first', 'error');
-                return;
-            }
-
-            // Basic client-side validation
-            try {
-                new URL(url);
-            } catch (_) {
-                showToast('Please enter a valid URL including http:// or https://', 'error');
+                showToast("Paste something first, human.");
                 return;
             }
 
             shortenBtn.disabled = true;
-            loader.style.display = 'inline-block';
-            resultCard.style.display = 'none';
+            btnLoader.style.display = 'inline-block';
 
             try {
                 const response = await fetch('/api/shorten', {
@@ -390,36 +628,79 @@
                     body: JSON.stringify({ url })
                 });
 
-                const data = await response.json();
-
                 if (!response.ok) {
-                    throw new Error(data.error || 'Something went wrong');
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || 'Internal Failure');
                 }
 
-                shortUrlElem.textContent = data.shortUrl;
-                shortUrlElem.href = data.shortUrl;
-                resultCard.style.display = 'block';
-                showToast('Link shortened successfully!');
+                const data = await response.json();
+                
+                // Success logic
+                resultUrlBox.innerText = data.shortUrl;
+                
+                // Add to recent
+                recentAccidents.unshift({ long: url, code: data.shortCode });
+                if (recentAccidents.length > 6) recentAccidents.pop();
+                localStorage.setItem('recent_accidents', JSON.stringify(recentAccidents));
+                renderRecent();
+
+                showScreen('result');
+                
+                // Progress bar animation
+                const fill = document.getElementById('progress-fill');
+                fill.style.width = '0%';
+                setTimeout(() => {
+                    fill.style.width = '100%';
+                }, 100);
+
             } catch (err) {
-                showToast(err.message, 'error');
+                console.error(err);
+                showScreen('error');
             } finally {
                 shortenBtn.disabled = false;
-                loader.style.display = 'none';
+                btnLoader.style.display = 'none';
             }
         });
 
-        copyBtn.addEventListener('click', () => {
-            navigator.clipboard.writeText(shortUrlElem.textContent);
-            const originalText = copyBtn.textContent;
-            copyBtn.textContent = 'Copied!';
-            showToast('Copied to clipboard');
-            setTimeout(() => copyBtn.textContent = originalText, 2000);
+        document.getElementById('copy-btn').addEventListener('click', () => {
+            navigator.clipboard.writeText(resultUrlBox.innerText);
+            showToast("Copied to clipboard. Go forth.");
         });
+
+        document.getElementById('open-btn').addEventListener('click', () => {
+            window.open(resultUrlBox.innerText, '_blank');
+        });
+
+        // Matrix effect background
+        function initMatrix() {
+            const matrix = document.getElementById('matrix');
+            const chars = "0123456789ABCDEF";
+            const fontSize = 10;
+            const columns = Math.ceil(window.innerWidth / (fontSize * 0.6));
+            const rows = Math.ceil(window.innerHeight / fontSize);
+            
+            let content = "";
+            for(let r = 0; r < rows; r++) {
+                for(let c = 0; c < columns; c++) {
+                    content += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                content += "<br>";
+            }
+            matrix.innerHTML = content;
+        }
+
+        // Re-init on resize
+        window.addEventListener('resize', initMatrix);
+
+        // Init
+        initMatrix();
+        renderRecent();
 
         // Handle enter key
         urlInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') shortenBtn.click();
         });
+
     </script>
 </body>
 </html>
