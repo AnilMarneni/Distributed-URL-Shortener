@@ -21,8 +21,6 @@ Built using **Spring Boot, PostgreSQL, Redis, and Docker**, this project demonst
 
 ## 🏗️ System Architecture
 
-> 📌 Add your architecture diagram inside the `assets/` folder and reference it below
-
 ![System Architecture](assets/Architecture.png)
 
 ### Flow Overview
