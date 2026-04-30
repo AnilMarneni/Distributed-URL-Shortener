@@ -21,7 +21,7 @@ Built using **Spring Boot, PostgreSQL, Redis, and Docker**, this project demonst
 
 ## 🏗️ System Architecture
 
-![Architecture](assets/Architecture.png)
+![Architecture](assets/System_Architecture.png)
 
 ---
 
