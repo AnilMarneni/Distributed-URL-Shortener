@@ -1,8 +1,8 @@
 # 🔗 Distributed URL Shortener
 
-A high-performance, scalable backend system that converts long URLs into short links and redirects users with minimal latency.
+A backend service that converts long URLs into short links and redirects users via a cache-first lookup.
 
-Built using **Spring Boot, PostgreSQL, Redis, and Docker**, this project demonstrates real-world backend architecture including caching, clean layering, and async processing.
+Built using **Spring Boot, PostgreSQL, Redis, and Docker**, this project demonstrates real-world backend architecture including caching and clean layering.
 
 ---
 
@@ -101,7 +101,7 @@ src/main/resources/application.properties
 ```properties
 spring.datasource.url=jdbc:postgresql://localhost:5432/url_shortener
 spring.datasource.username=postgres
-spring.datasource.password=password
+spring.datasource.password=${DB_PASSWORD:changeme}
 
 spring.jpa.hibernate.ddl-auto=update
 
@@ -150,7 +150,7 @@ http://localhost:8080
 
 ---
 
-### 🔁 Redirect (Next Step / Optional)
+### 🔁 Redirect
 
 **GET** `/{shortCode}`
 
@@ -206,6 +206,6 @@ mvn test
 
 ## ⭐ Final Note
 
-This project is designed to demonstrate **real-world backend engineering concepts**, including scalability, caching strategies, and clean architecture.
+This project demonstrates backend engineering concepts including caching strategies and clean architecture.
 
 If you found this useful, consider giving it a ⭐

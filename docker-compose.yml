@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_DB: url_shortener
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: Anil@6119
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
     ports:
       - "5432:5432"
 
