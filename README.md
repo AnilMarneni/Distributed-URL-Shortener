@@ -7,6 +7,10 @@ version. Features carried over: Base62 short codes (same alphabet as the
 Java `Base62Encoder`), cache-first redirects with database fallback, and
 per-IP rate limiting on creation (10/min by default, as in the original).
 
+**Live demo:** https://url-shortener-mern-five.vercel.app
+(currently in labelled in-memory demo mode until `MONGODB_URI` is set —
+see Deploy below).
+
 ## Architecture
 
 ```
