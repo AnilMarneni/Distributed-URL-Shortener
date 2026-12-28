@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "tool": "autocannon (npm)",
+    "connections": 50,
+    "durationSecondsPerRun": 10,
+    "machine": "Linux 7.0.0-58-generic x64, 4 vCPU (AMD EPYC 9D25 126-Core Processor), Node v24.22.1, app+load generator on same VM, loopback",
+    "store": "mongodb-memory-server (real mongod, ephemeral)",
+    "date": "2026-12-28T06:39:55.452Z",
+    "notes": "Click increment is awaited on both cache paths. Rate limit raised for load test only. Redirect target is a 302; autocannon does not follow it."
+  },
+  "results": [
+    {
+      "name": "redirect-cache-on",
+      "requestsPerSecAvg": 2084,
+      "latencyMs": {
+        "p50": 14,
+        "p99": 91,
+        "avg": 23.5
+      },
+      "totalRequests": 20837,
+      "errors": 0,
+      "non2xx": 20837,
+      "statusCodes": {
+        "302": {
+          "count": 20837
+        }
+      }
+    },
+    {
+      "name": "redirect-cache-off",
+      "requestsPerSecAvg": 1476,
+      "latencyMs": {
+        "p50": 22,
+        "p99": 92,
+        "avg": 33.38
+      },
+      "totalRequests": 14759,
+      "errors": 0,
+      "non2xx": 14759,
+      "statusCodes": {
+        "302": {
+          "count": 14759
+        }
+      }
+    },
+    {
+      "name": "create",
+      "requestsPerSecAvg": 2397,
+      "latencyMs": {
+        "p50": 17,
+        "p99": 65,
+        "avg": 20.36
+      },
+      "totalRequests": 23963,
+      "errors": 0,
+      "non2xx": 0,
+      "statusCodes": {
+        "201": {
+          "count": 23963
+        }
+      }
+    }
+  ]
+}
